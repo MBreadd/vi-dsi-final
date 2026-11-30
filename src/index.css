@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-sans);
+}
+
+/* Native <dialog> top-layer & scroll-chaining prevention */
+dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+/* View Transitions for directional slide navigation */
+.slide-stage {
+  view-transition-name: slide-stage;
+}
+
+::view-transition-group(slide-stage) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vt-slide-to-left {
+  to {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+@keyframes vt-slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+@keyframes vt-slide-to-right {
+  to {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+@keyframes vt-slide-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+html:active-view-transition-type(forward)::view-transition-old(slide-stage) {
+  animation-name: vt-slide-to-left;
+}
+
+html:active-view-transition-type(forward)::view-transition-new(slide-stage) {
+  animation-name: vt-slide-from-right;
+}
+
+html:active-view-transition-type(backward)::view-transition-old(slide-stage) {
+  animation-name: vt-slide-to-right;
+}
+
+html:active-view-transition-type(backward)::view-transition-new(slide-stage) {
+  animation-name: vt-slide-from-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(slide-stage),
+  ::view-transition-old(slide-stage),
+  ::view-transition-new(slide-stage) {
+    animation: none !important;
+  }
+}
+
+/* Accessible active tab underline (shape + color, WCAG 1.4.1) */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.35rem;
+  inset-block-end: 0;
+  border-block-end: 2.5px solid #1d4ed8;
+  border-radius: 2px;
+}
+
+/* Subtle custom scrollbars inside internal code/table cards */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
