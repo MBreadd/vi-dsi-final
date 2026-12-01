@@ -130,10 +130,10 @@ export const CATEGORY_META: Record<TicketCategory, CategoryMeta> = {
 
 export const TEAM_MEMBERS = [
   { name: 'Granda Salazar, Rodrigo Christopher', code: '24200017', role: 'Análisis ITIL & RF/RNF' },
-  { name: 'Treviño Alvarado, Milagros Sofia', code: '24200219', role: 'Dominio & Arquitectura 4+1' },
+  { name: 'Saldaña Sánchez, Luis Mario', code: '24200219', role: 'Dominio & Arquitectura 4+1' },
   { name: 'Quispe Arango, Juan Pablo', code: '24200121', role: 'Patrones GoF & SOLID/GRASP' },
-  { name: 'Quezada Pairazaman, Sebastian Emanuel', code: '24200030', role: 'TCP NDJSON, Swing & SQLite' },
-  { name: 'Saldaña Sánchez, Luis Mario', code: '24200038', role: 'Pruebas QA & Cobertura JaCoCo' },
+  { name: 'Treviño Alvarado, Milagros Sofia', code: '24200030', role: 'TCP NDJSON, Swing & SQLite' },
+  { name: 'Quezada Pairazaman, Sebastian Emanuel', code: '24200038', role: 'Pruebas QA & Cobertura JaCoCo' },
   { name: 'Tamara Lloclla, Roger Marcelo', code: '23200220', role: 'Cierre y Conclusiones' },
 ];
 
